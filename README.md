@@ -23,10 +23,8 @@ Secure boot, signed OTA updates and SBOM-to-device vulnerability tracing for Zep
 
 Requires a Zephyr workspace with `ZEPHYR_BASE` set.
 
-```bash
-west build -p always -b native_sim firmware/app
-./build/zephyr/zephyr.exe
-```
+    west build -p always -b native_sim firmware/app
+    ./build/zephyr/zephyr.exe
 
 ## Tech
 
