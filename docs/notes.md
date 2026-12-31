@@ -36,3 +36,4 @@ Other things I noticed
 - slot0 and slot1 must be the same size, because MCUboot swaps them.
 - Safe updates cost space: with MCUboot the app gets 472 KB, not the full 1 MB.
 - Update flow: download to slot1 → MCUboot checks signature → swap → app confirms, or MCUboot rolls back.
+- Confirmed: signed with MCUboot's public test key root-rsa-2048.pem (anyone can sign with it).

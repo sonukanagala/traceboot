@@ -13,7 +13,7 @@ Secure boot, signed OTA updates and SBOM-to-device vulnerability tracing for Zep
 ## Status
 
 - [x] Zephyr toolchain set up, app runs on `native_sim` and QEMU
-- [ ] Devicetree and flash partition layout
+- [x] Devicetree and flash partition layout
 - [ ] MCUboot secure boot with signed images
 - [ ] OTA update with rollback
 - [ ] SBOM generation and CVE tracing
