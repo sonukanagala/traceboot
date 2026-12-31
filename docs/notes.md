@@ -1,5 +1,35 @@
 # TraceBoot notes
 
+## Day 1: Toolchain setup
+
+- Ubuntu 24.04 inside Windows via WSL2 (wsl --install Ubuntu-24.04).
+- Keep project files in ~/ (Linux side), never /mnt/c/ (much slower builds).
+- apt dependencies checked: CMake 3.28.3, Python 3.12.3, dtc 1.7.0 (all above Zephyr minimums).
+- Python venv at ~/zephyrproject/.venv; activate in every new terminal. West v1.5.0.
+- west init + west update: Zephyr source + modules (incl. MCUboot) in ~/zephyrproject.
+- west zephyr-export + west packages pip --install: CMake can find Zephyr, Python deps installed.
+- Zephyr SDK 1.0.1, ARM toolchain only (west sdk install -t arm-zephyr-eabi), includes QEMU.
+
+## Day 2: Running Zephyr without hardware
+
+- native_sim: Zephyr runs as a normal Linux program (stop with Ctrl+C).
+- qemu_cortex_m3: real ARM Cortex-M3 code on an emulated chip (exit with Ctrl+A, then X).
+- Twister: west twister -p native_sim -T samples/hello_world → 1/1 passed. Will be used in CI.
+- Ctrl+Z only pauses a program; fix with kill %1, check with jobs.
+
+## Day 3: TraceBoot repo
+
+- App in firmware/app: CMakeLists.txt, prj.conf (CONFIG_LOG=y), VERSION (0.1.0), src/main.c.
+- ZEPHYR_BASE set in ~/.bashrc so west works outside the Zephyr workspace.
+- .gitignore keeps build/, keys/, *.pem, *.key out of git (before any keys exist).
+- Heartbeat app runs on native_sim. k_sleep after logging → ~10 ms drift per loop;
+  use a periodic timer when exact timing matters.
+- QEMU (icount mode) skips ahead in virtual time while the CPU sleeps → timestamps ran far ahead of real time.
+- Pushed to github.com/sonukanagala/traceboot with gh CLI.
+  Browser login failed (slow_down bug in gh 2.45) → used a classic token (repo, workflow, read:org).
+- Security lesson: a token pasted anywhere public is exposed → regenerate it immediately.
+- README added with goal, status checklist and build steps.
+
 ## Day 4: Devicetree
 
 What is a devicetree?

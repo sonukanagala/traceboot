@@ -14,7 +14,7 @@ Secure boot, signed OTA updates and SBOM-to-device vulnerability tracing for Zep
 
 - [x] Zephyr toolchain set up, app runs on `native_sim` and QEMU
 - [x] Devicetree and flash partition layout
-- [ ] MCUboot secure boot with signed images (verified in Renode with test key; own key next)
+- [ ] MCUboot secure boot with signed images (verified in Renode with test key; own key next) (verified in Renode with test key; own key next)
 - [ ] OTA update with rollback
 - [ ] SBOM generation and CVE tracing
 - [ ] CI with Twister on GitHub Actions
