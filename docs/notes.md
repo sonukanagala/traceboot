@@ -45,3 +45,15 @@ Other things I noticed
 - Run: renode --console --disable-gui firmware/renode/plain.resc   (exit: quit)
 - [WARNING] lines = registers Renode doesn't model (FICR, UART pin select). Harmless here.
 - Heartbeat drift ~30 us per loop in Renode vs ~10 ms in QEMU.
+
+## Day 7: Secure boot in Renode
+
+- secure.resc: MCUboot at 0x0 + signed app at 0xC000 (slot0).
+- Renode fix: FICR CODEPAGESIZE (0x10000010) = 0x1000 and CODESIZE (0x10000014) = 0x100.
+  Without them Nordic's flash driver sees 0 bytes of flash, so MCUboot can't read headers.
+- Good image: "Image version: v0.1.0" then "Jumping to the first image slot", TraceBoot runs.
+  Verification (SHA-256 + RSA-2048) took 58.6 ms of virtual time.
+- Tampered image (1 byte at offset 1000): "Image in the primary slot is not valid!", refuses to boot (~25 ms).
+- Tampered run is faster: hash mismatch stops MCUboot before the RSA check.
+- Hash catches changes; signature stops attackers recomputing the hash. Public test key breaks that, so own key in Week 3.
+- logLevel 3 sysbus hides the FICR warning flood.

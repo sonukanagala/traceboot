@@ -1,0 +1,12 @@
+mach create "traceboot"
+machine LoadPlatformDescription @platforms/cpus/nrf52840.repl
+logLevel 3 sysbus
+
+# FICR values Renode doesn't model; Nordic's flash driver needs them
+sysbus Tag <0x10000010, 0x10000013> "FICR_CODEPAGESIZE" 0x1000
+sysbus Tag <0x10000014, 0x10000017> "FICR_CODESIZE" 0x100
+
+showAnalyzer sysbus.uart0
+sysbus LoadBinary @/home/sonu1/traceboot/build-nrf/tampered.bin 0xC000
+sysbus LoadELF @/home/sonu1/traceboot/build-nrf/mcuboot/zephyr/zephyr.elf
+start
