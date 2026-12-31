@@ -37,3 +37,11 @@ Other things I noticed
 - Safe updates cost space: with MCUboot the app gets 472 KB, not the full 1 MB.
 - Update flow: download to slot1 → MCUboot checks signature → swap → app confirms, or MCUboot rolls back.
 - Confirmed: signed with MCUboot's public test key root-rsa-2048.pem (anyone can sign with it).
+
+## Day 6: Renode
+
+- Renode v1.16.1 emulates the nRF52840 (Cortex-M4), including flash, RAM and UART0.
+- Plain TraceBoot (no MCUboot) boots and prints heartbeats: firmware/renode/plain.resc
+- Run: renode --console --disable-gui firmware/renode/plain.resc   (exit: quit)
+- [WARNING] lines = registers Renode doesn't model (FICR, UART pin select). Harmless here.
+- Heartbeat drift ~30 us per loop in Renode vs ~10 ms in QEMU.

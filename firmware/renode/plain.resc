@@ -1,0 +1,5 @@
+mach create "traceboot"
+machine LoadPlatformDescription @platforms/cpus/nrf52840.repl
+showAnalyzer sysbus.uart0
+sysbus LoadELF @/home/sonu1/traceboot/build-nrf-plain/zephyr/zephyr.elf
+start
