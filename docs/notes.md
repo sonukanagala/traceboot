@@ -22,3 +22,17 @@ Other things I noticed
 - The chip file (.dtsi) describes the silicon; the board file (.dts) picks what to use.
 - The final merged devicetree is in build/zephyr/zephyr.dts.
 - flash0 has no partitions yet. MCUboot needs partitions, so that's the next step.
+
+## Day 5: Flash partitions (nRF52840, 1 MB flash)
+
+| Partition | Start | Size | Job |
+|---|---|---|---|
+| boot (mcuboot) | 0x0 | 48 KB | Bootloader, checks signatures |
+| slot0 (image-0) | 0xC000 | 472 KB | Firmware that runs now |
+| slot1 (image-1) | 0x82000 | 472 KB | New update is downloaded here |
+| storage | 0xF8000 | 32 KB | Settings that survive updates |
+
+- Partitions sit back to back: next start = previous start + size. No gaps or overlaps.
+- slot0 and slot1 must be the same size, because MCUboot swaps them.
+- Safe updates cost space: with MCUboot the app gets 472 KB, not the full 1 MB.
+- Update flow: download to slot1 → MCUboot checks signature → swap → app confirms, or MCUboot rolls back.
